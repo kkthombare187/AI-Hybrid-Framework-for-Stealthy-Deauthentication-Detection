@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ghost-WIDS Dashboard</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <h1>👻 Ghost-WIDS Command Center</h1>
+
+    <!-- ================= MODE ================= -->
+    <div class="card">
+        <h3>⚙️ Monitoring Mode</h3>
+
+        <select id="modeSelect" onchange="setMode()">
+            <option value="all">Scan All Devices</option>
+            <option value="target">Target Device</option>
+        </select>
+
+        <select id="targetMac" onchange="setMode()">
+    <option value="">Select Device</option>
+</select>
+    </div>
+
+    <!-- ================= OVERVIEW ================= -->
+    <div class="cards">
+        <div class="card">
+            <h2 id="totalAlerts">0</h2>
+            <p>Total Alerts</p>
+        </div>
+
+        <div class="card">
+            <h2 id="todayAlerts">0</h2>
+            <p>Today Attacks</p>
+        </div>
+
+        <div class="card">
+            <h2 id="status">🟢 Running</h2>
+            <p>Status</p>
+        </div>
+
+        <div class="card">
+            <h2 id="devices">0</h2>
+            <p>Devices</p>
+        </div>
+    </div>
+
+    <!-- ================= CHART ================= -->
+    <div class="card" style="height:250px;">
+        <h3>📡 Signal Strength (RSSI)</h3>
+        <canvas id="rssiChart"></canvas>
+        <p id="rssiInfo" style="margin-top:10px;"></p>
+    </div>
+
+    <!-- ================= LIVE MONITOR ================= -->
+    <h2>📡 Live Network Monitor</h2>
+
+    <div class="table-box">
+        <table>
+            <thead>
+                <tr>
+                    <th>MAC</th>
+                    <th>RSSI</th>
+                    <th>Last Seen</th>
+                    <th>Status</th>
+                    <th>Seq</th>
+                </tr>
+            </thead>
+            <tbody id="deviceTable"></tbody>
+        </table>
+    </div>
+
+    <!-- ================= TRI-LAYER ================= -->
+    <h2>🔍 Tri-Layer Detection Engine</h2>
+
+    <div class="tri-layer">
+        <div class="layer">
+            <h3>Layer 1 - Protocol</h3>
+            <p id="l1">Waiting...</p>
+        </div>
+
+        <div class="layer">
+            <h3>Layer 2 - AI</h3>
+            <p id="l2">Waiting...</p>
+        </div>
+
+        <div class="layer">
+            <h3>Layer 3 - Active</h3>
+            <p id="l3">Waiting...</p>
+        </div>
+    </div>
+
+    <h3 id="finalVerdict">⚪ No Threat</h3>
+
+    <!-- ================= ALERT LOG ================= -->
+    <h2>🚨 Attack Logs</h2>
+
+    <button onclick="exportCSV()">Export CSV</button>
+    <button onclick="deleteLogs()">Clear Logs</button>
+
+    <div class="table-box">
+        <table>
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Source</th>
+                    <th>Target</th>
+                    <th>RSSI</th>
+                    <th>Layer</th>
+                </tr>
+            </thead>
+            <tbody id="alertsTable"></tbody>
+        </table>
+    </div>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script src="/static/js/dashboard.js"></script>
+
+    <script>
+        // ================= RSSI CHART =================
+        const rssiChart = new Chart(document.getElementById('rssiChart'), {
+            type: 'bar',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'RSSI (dBm)',
+                    data: [],
+                    backgroundColor: []
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        min: -100,
+                        max: 0,
+                        ticks: {
+                            callback: function (value) {
+                                return value + " dBm";
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        function updateRSSIChart(data) {
+            const last = data.slice(-10);
+
+            rssiChart.data.labels = last.map((_, i) => i + 1);
+            rssiChart.data.datasets[0].data = last.map(d => d.rssi);
+
+            rssiChart.data.datasets[0].backgroundColor = last.map(d => {
+                if (d.rssi >= -50) return "#00ff88";
+                if (d.rssi >= -70) return "#ffcc00";
+                return "#ff4444";
+            });
+
+            rssiChart.update();
+            updateRSSIText(last);
+        }
+
+        function updateRSSIText(data) {
+            if (data.length === 0) return;
+
+            let avg = data.reduce((sum, d) => sum + d.rssi, 0) / data.length;
+
+            let msg = "🟢 Normal Signal Behavior";
+
+            if (avg >= -50) {
+                msg = "⚠️ Signal too stable → Possible Attack";
+            } else if (avg <= -75) {
+                msg = "📡 Weak Signal → Natural Disconnect";
+            }
+
+            document.getElementById("rssiInfo").innerText = msg;
+        }
+
+       
+        // ================= SELECT DEVICE =================
+        function selectDevice(mac){
+            document.getElementById("targetMac").value = mac;
+        }
+
+        // ================= AUTO REFRESH =================
+        setInterval(() => {
+            loadDevices();
+        }, 4000);
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+

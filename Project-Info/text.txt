@@ -1,0 +1,16 @@
+1) we capture the or collect monitoring data in the training_capture.csv file using 
+Successfully saved 2775 packets 
+
+
+ Working of Project :
+  1) Firstly run the backend using python app.py after running you will see one url on 
+     Terminal copy it and open on browser .
+  2) then insert external wifi card and shift it to managed mode to monitor mode .
+  3) then run file sniffer.py using  sudo PYTHONPATH=. python3 core/sniffer.py
+     this command and in Project folder .
+  4) Then test the system select one victim device on and start monitor it .
+  5) And their is one github repo of deuth attack these repo file insert into the ESP32 and 
+     follow instruction and perform attack . 
+    Github link : https://github.com/risinek/esp32-wifi-penetration-tool
+  6) monitoring system automatically detect the attack and save mac address of attacker system .
+

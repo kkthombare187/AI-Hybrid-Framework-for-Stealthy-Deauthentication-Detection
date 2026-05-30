@@ -1,0 +1,234 @@
+/* ===== GLOBAL ===== */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== HEADINGS ===== */
+h1 {
+    text-align: center;
+    color: #38bdf8;
+    margin-top: 20px;
+}
+
+h2 {
+    margin-top: 30px;
+    color: #22c55e;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    width: 95%;
+    margin: auto;
+    padding: 20px;
+}
+
+/* ===== CARDS ===== */
+.cards {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.card {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    padding: 20px;
+    border-radius: 12px;
+    flex: 1;
+    min-width: 200px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.6);
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card h2 {
+    font-size: 28px;
+    color: #38bdf8;
+}
+
+/* ===== TABLE ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: #1e293b;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #334155;
+    color: #f1f5f9;
+}
+
+tr:nth-child(even) {
+    background: #0f172a;
+}
+
+tr:hover {
+    background: #475569;
+}
+
+/* ===== STATUS COLORS ===== */
+.status-normal {
+    color: #22c55e;
+}
+
+.status-suspicious {
+    color: #facc15;
+}
+
+.status-attack {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+/* ===== TRI-LAYER PANEL ===== */
+.tri-layer {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.layer {
+    flex: 1;
+    min-width: 250px;
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.layer h3 {
+    color: #38bdf8;
+}
+
+/* ===== FINAL VERDICT ===== */
+#finalVerdict {
+    text-align: center;
+    font-size: 22px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* ===== BUTTONS ===== */
+button {
+    padding: 10px 18px;
+    margin: 8px 5px;
+    border: none;
+    border-radius: 6px;
+    background: #38bdf8;
+    color: #0f172a;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0ea5e9;
+}
+
+/* ===== SETTINGS PANEL ===== */
+.settings {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.settings label {
+    display: block;
+    margin-top: 10px;
+}
+
+.settings input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: none;
+    background: #0f172a;
+    color: white;
+}
+
+/* ===== CHART ===== */
+canvas {
+    background: #1e293b;
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #38bdf8;
+    border-radius: 10px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .cards {
+        flex-direction: column;
+    }
+
+    .tri-layer {
+        flex-direction: column;
+    }
+}
+canvas {
+    max-height: 250px !important;
+}
+#rssiChart {
+    max-height: 150px;
+}
+
+table {
+    width: 100%;
+    font-size: 12px;        /* 🔥 smaller text */
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 6px;           /* 🔥 reduce spacing */
+    text-align: center;
+}
+
+thead {
+    background: #111;
+    position: sticky;       /* 🔥 header fixed */
+    top: 0;
+}
+
+tbody {
+    display: block;
+    max-height: 200px;      /* 🔥 FIXED HEIGHT */
+    overflow-y: auto;       /* 🔥 SCROLL */
+}
+
+thead, tbody tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+select, input {
+    padding: 5px;
+    margin: 5px;
+    border-radius: 5px;
+}
